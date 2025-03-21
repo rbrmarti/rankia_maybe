@@ -7,6 +7,11 @@ Rails.application.configure do
         cron: "every 2 minutes",
         class: "AutoUpgradeJob",
         description: "Check for new versions of the app and upgrade if necessary"
+      },
+      fetch_exchange_rates: {
+        cron: "0 8 * * *",
+        class: "FetchExchangeRatesJob",
+        description: "Fetch latest exchange rates daily"
       }
     }
   end
